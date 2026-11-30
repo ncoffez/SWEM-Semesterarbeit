@@ -1,0 +1,8 @@
+{
+  "newFileLocation": "current",
+  "attachmentFolderPath": "moodle/Attachments",
+  "alwaysUpdateLinks": true,
+  "showUnsupportedFiles": true,
+  "deleteUnlinkedAttachments": "never",
+  "promptDelete": false
+}
