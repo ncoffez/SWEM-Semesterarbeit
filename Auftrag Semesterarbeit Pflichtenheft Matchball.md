@@ -4,7 +4,7 @@ modul: SWEM
 projekt: Matchball
 gruppe: Semesterarbeit 4
 pflichtenheft: "[[(ignore)WorkToDate-Pflichtenheft Matchball]]"
-abgabe:
+abgabe: 2026-12-24
 url: https://moodle.ffhs.ch/mod/assign/view.php?id=5365624
 erstellt: 2026-11-26
 ---
@@ -27,7 +27,7 @@ Offizielle Formel, identisch in Modulplan Abschnitt 4, [[05 Leistungsnachweis]] 
 
 > Spätestens zwei Wochen nach der letzten Präsenzveranstaltung — Upload in Moodle (konkreter Termin im Kurs).
 
-Ein Kalenderdatum steht im heutigen Aufgabentext und im Modulplan nicht. In der Vault-Notiz [[55 NA 5.1 Pflichtenheft abschliessen - Baseline V1.0 und Abgabe]] steht im Frontmatter `due date: 2026-12-14` (Abgleich 10.10.2026) — im Seitenabzug vom 26.11.2026 nicht sichtbar. Nicht als bestätigte Moodle-Frist behandeln, bis das Datum in der Aufgabe selbst erscheint.
+Gesetzte Abgabefrist: 24. Dezember 2026. Die Vault-Notiz [[55 NA 5.1 Pflichtenheft abschliessen - Baseline V1.0 und Abgabe]] führte zuvor `due date: 2026-12-14` (Abgleich 10.10.2026). Im Seitenabzug vom 26.11.2026 stand kein Kalenderdatum; offiziell bleibt die Zwei-Wochen-Formel. Die Frist in den Notizen ist auf 2026-12-24 gesetzt.
 
 Abgabeort – Moodle-Aufgabe [Pflichtenheft abschliessen: Baseline V1.0 und Abgabe](https://moodle.ffhs.ch/mod/assign/view.php?id=5365624).
 Abgabeformat der benoteten Endfassung – «Eine Abgabe pro Projektgruppe als PDF-Datei.» Zwischenabgaben (NA 1–4, VA 5.3) erlauben oft PDF, Markdown oder Textfeld; siehe Widersprüche und Forum.
@@ -154,7 +154,7 @@ V0.1 in der Präsenz – Vision, mindestens vier Stakeholder, je ein Punkt zu Ko
 ### 2 Funktionale Anforderungen
 
 Ein Satz, eine Aussage, eine Kennung, Art in eigener Spalte, Quelle. SOPHIST-Schablone als eine zulässige Form neben User Story. ([[SWEM_Block_2_Praesenzfolien.pdf]]; [[07 Arbeitshilfen fuer die Semesterarbeit]])
-Mindestzahl für die Note – unter 6 FA oder ohne IDs ergibt 0 Punkte. Selbstkontrolle vor Block 3: mindestens sechs FA, vier Qualitätsanforderungen und eine Randbedingung. ([[25 NA 2.1 Pflichtenheft konsolidieren]])
+Mindestzahl für die Note – unter 6 FA oder ohne IDs ergibt 0 Punkte. Selbstkontrolle vor Block 3: mindestens sechs FA, vier Qualitätsanforderungen und eine Randbedingung. ([[⭐️ 25 NA 2.1 Pflichtenheft konsolidieren]])
 Kein Implementierungs-Vorgriff – «wird in einer Datenbanktabelle abgelegt» ist Anti-Pattern 4.
 Offene Anforderungen kenntlich machen – eine offene Stelle, die als offen dasteht, ist kein Mangel; eine, die als geklärt aussieht, schon.
 
@@ -224,7 +224,7 @@ Aus [[06 Das Pflichtenheft - was hineingehoert]], den Nachbereitungen und den PV
 | Nach | Baseline | Was dazukommt bzw. festgeschrieben wird | Quelle |
 |---|---|---|---|
 | PVA 1 | V0.1 | Vision, Stakeholder, Vorgehensannahme, erste Zerlegung, Artefakt-Roadmap; in der Präsenz mindestens vier Stakeholder plus je ein Punkt zu Kontext, Randbedingung und Qualitätsziel | [[15 PVA 1 Programm]], [[16 NA 1.1 Kontext und Artefakt-Roadmap]] |
-| PVA 2 | V0.2 | Glossar; Anforderungstabelle mit Kennung, Art und Quelle; Stakeholder-Map; offene Fragen kenntlich; Änderungsnotiz | [[25 NA 2.1 Pflichtenheft konsolidieren]], [[24 PVA 2 Programm]] |
+| PVA 2 | V0.2 | Glossar; Anforderungstabelle mit Kennung, Art und Quelle; Stakeholder-Map; offene Fragen kenntlich; Änderungsnotiz | [[⭐️ 25 NA 2.1 Pflichtenheft konsolidieren]], [[24 PVA 2 Programm]] |
 | PVA 3 | V0.3 | Use Cases mit Abläufen, Akzeptanzkriterien, erste Verfolgbarkeit, Review-Protokoll, Fertigkriterien (DoR/DoD); ab hier ist der Stand die Bezugsgrösse für Änderungen | [[35 NA 3.1 Pflichtenheft konsolidieren, Baseline V0.3]], [[SWEM_Block_3_Praesenzfolien.pdf]] |
 | PVA 4 | V0.4 | Modelle in UML (drei Perspektiven), Bauplan, Lösungsskizze, ADR mit verworfener Alternative, Abweichungsliste Modell gegen Text | [[45 NA 4.1 Modelle ins Pflichtenheft, Baseline V0.4]], [[SWEM_Block_4_Folien.html]] Folie 43 |
 | PVA 5 / VA 5.3 | V0.5 | Qualitäts-Audit, Testideen mit Teststufe, Einführung und Betrieb, Abschluss-Checkliste, Selbstbeurteilung, KI-Review auf Testbarkeit; danach nur noch an den drei Korrekturen arbeiten | [[53 VA 5.3 Abschluss-Check und Baseline V0.5]], [[54 PVA 5 Programm]] |
@@ -279,7 +279,7 @@ Nur aus den Anforderungen abgeleitet, nichts als erledigt markiert. Stand gegen 
 - [[11 VA 1.1 Projektgruppe und Semesterarbeit-Thema]] · Arbeit: [[Projektgruppe und Semesterarbeit-Thema]]
 - [[16 NA 1.1 Kontext und Artefakt-Roadmap]]
 - [[23 VA 2.3 Glossar, Anforderungen und KI-Review]]
-- [[25 NA 2.1 Pflichtenheft konsolidieren]]
+- [[⭐️ 25 NA 2.1 Pflichtenheft konsolidieren]]
 - [[32 VA 3.2 Use Cases und Akzeptanzkriterien]]
 - [[33 VA 3.3 Reviews, Fertigkriterien und Verfolgbarkeit]]
 - [[35 NA 3.1 Pflichtenheft konsolidieren, Baseline V0.3]]
@@ -335,7 +335,7 @@ Nicht aufgenommen, weil ohne Bezug zur Pflichtenheft-Abgabe: Themenwahl Kurzrefe
 6. **«Konsequenzen mit 4 Kriterien»** in der ADR-Stufe 2. VA 4.3 verlangt vier Felder (Kontext, Entscheidung, Alternative, Konsequenzen). Unklar, ob «4 Kriterien» diese Felder sind oder vier Bewertungskriterien innerhalb der Konsequenzen.
 7. **UML-Umfang.** Modulplan: «statischer und/oder dynamischer Aspekte in UML». Rubrik: für 2 Punkte alle drei Perspektiven; weniger als zwei Diagrammtypen ergibt 0 Punkte.
 8. **Handbuch-Version.** Vault-Lehrmittel: CPRE-Handbuch v1.3.3. Moodle-Materialien Block 1 am 26.11.2026: v1.3.1.
-9. **Frist als Datum.** Offiziell nur die Zwei-Wochen-Formel. Vault-Frontmatter 2026-12-14 nicht im heutigen Aufgabentext bestätigt.
+9. **Frist als Datum.** Offiziell im Aufgabentext nur die Zwei-Wochen-Formel. Gesetzte Frist in den Notizen: 2026-12-24 (zuvor Vault-Frontmatter 2026-12-14).
 
 ## Was hier fehlt
 

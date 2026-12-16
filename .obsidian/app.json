@@ -4,5 +4,7 @@
   "alwaysUpdateLinks": true,
   "showUnsupportedFiles": true,
   "deleteUnlinkedAttachments": "never",
-  "promptDelete": false
+  "promptDelete": false,
+  "readableLineLength": false,
+  "livePreview": false
 }

@@ -4,21 +4,58 @@
     "type": "split",
     "children": [
       {
-        "id": "631130fce3cf6fe3",
+        "id": "eb4b25c7e31234dc",
         "type": "tabs",
+        "dimension": 43.84615384615385,
         "children": [
           {
-            "id": "9f7c0cf96c5d6612",
+            "id": "201a3731e7a1d885",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "(ignore)WorkToDate-Pflichtenheft Matchball.md",
+                "file": "3 - Nicht-funktionale Anforderungen.md",
                 "mode": "source",
-                "source": false
+                "source": true
               },
               "icon": "lucide-file",
-              "title": "(ignore)WorkToDate-Pflichtenheft Matchball"
+              "title": "3 - Nicht-funktionale Anforderungen"
+            }
+          },
+          {
+            "id": "115ba2d21f0a8c43",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "6 - Akzeptanzkriterien.md",
+                "mode": "source",
+                "source": true
+              },
+              "icon": "lucide-file",
+              "title": "6 - Akzeptanzkriterien"
+            }
+          }
+        ],
+        "currentTab": 1
+      },
+      {
+        "id": "192153af117ae959",
+        "type": "tabs",
+        "dimension": 56.15384615384615,
+        "children": [
+          {
+            "id": "bc0a47b3f39e720d",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "4 - Glossar.md",
+                "mode": "source",
+                "source": true
+              },
+              "icon": "lucide-file",
+              "title": "4 - Glossar"
             }
           }
         ]
@@ -55,7 +92,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "baseline",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -83,7 +120,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 276.4375
+    "width": 340.3046875
   },
   "right": {
     "id": "18f5eabad3a4410e",
@@ -99,7 +136,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "(ignore)WorkToDate-Pflichtenheft Matchball.md",
+                "file": "1 - Vision und Stakeholder.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +155,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "(ignore)WorkToDate-Pflichtenheft Matchball.md",
+                "file": "1 - Vision und Stakeholder.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,7 +198,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "(ignore)WorkToDate-Pflichtenheft Matchball.md",
+                "file": "1 - Vision und Stakeholder.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -190,41 +227,42 @@
   },
   "active": "f7903e5b38c35803",
   "lastOpenFiles": [
+    "gitignore.md",
+    "4 - Glossar.md",
+    "moodle/Moodle/25 NA 2.1 Pflichtenheft konsolidieren.md",
+    "moodle/Moodle/21 VA 2.1 RE-Aufgaben, Stakeholder und offene Annahmen.md",
+    "moodle/Moodle/Untitled.md",
+    "moodle/Moodle/Untitled 1.md",
+    "moodle/Moodle/06 Das Pflichtenheft - was hineingehoert.md",
+    "3 - Nicht-funktionale Anforderungen.md",
+    "6 - Akzeptanzkriterien.md",
+    "5 - Use Cases und Szenarien.md",
+    "2 - Funktionale Anforderungen.md",
+    "1 - Vision und Stakeholder.md",
+    "10 - Reife.md",
+    "9 - Einführung und Betrieb.md",
+    "8 - Verfolgbarkeit und Baselines.md",
+    "7 - Modelle und Architekturentscheid.md",
+    "(ignore)WorkToDate-Pflichtenheft Matchball.md",
+    "moodle/Moodle/35 NA 3.1 Pflichtenheft konsolidieren, Baseline V0.3.md",
     "Projektgruppe und Semesterarbeit-Thema.md",
     "Auftrag Semesterarbeit Pflichtenheft Matchball.md",
-    "(ignore)WorkToDate-Pflichtenheft Matchball.md",
+    "moodle/Moodle/33 VA 3.3 Reviews, Fertigkriterien und Verfolgbarkeit.md",
+    "moodle/Moodle/⭐️ 25 NA 2.1 Pflichtenheft konsolidieren.md",
+    "moodle/Moodle/23 VA 2.3 Glossar, Anforderungen und KI-Review.md",
+    "moodle/Moodle/16 NA 1.1 Kontext und Artefakt-Roadmap.md",
+    "moodle/Moodle/53 VA 5.3 Abschluss-Check und Baseline V0.5.md",
+    "moodle/Moodle/52 VA 5.2 Einführung und Betrieb spezifizieren.md",
+    "moodle/PVA2",
+    "Untitled",
     "moodle/modulplan-INF-P-SE007.SWEM.OL-Mo-6.PVA.HS26_27.pdf",
     "moodle/Attachments/SWEM Matchball Gruppe anmelden.png",
-    "Untitled.md",
     "moodle/PVA/SWEM_Block_1_Praesenzfolien.pdf",
     "moodle/PVA/SWEM_Block_2_Praesenzfolien.pdf",
-    "moodle/PVA4/KI in der Anforderungsermittlung.md",
-    "moodle/Moodle/82 PR Gruppenwahl Kurzreferate.md",
-    "moodle/PVA2/RE-Aufgaben, Stakeholder und offene Annahmen.md",
-    "moodle/PVA3/Reviews, Fertigkriterien und Verfolgbarkeit.md",
-    "moodle/PVA3/Use Cases und Akzeptanzkriterien.md",
-    "moodle/Lernziele.md",
-    "moodle/Moodle/83 EXLN Anmeldung CPRE-FL.md",
-    "moodle/Moodle/81 PR Kurzreferat Abgabe.md",
-    "moodle/Moodle/85 PR Themenliste Kurzreferat.md",
-    "moodle/Moodle/84 PR Kurzreferat Information.md",
     "moodle/Attachments",
-    "moodle/Moodle/41 VA 4.1 Vom Use Case zur Zerlegung.md",
-    "moodle/Moodle/21 VA 2.1 RE-Aufgaben, Stakeholder und offene Annahmen.md",
     "moodle/Lehrmittel/Metzner-Software Engineering.pdf",
     "moodle/PVA/SWEM_Block_4_Folien.html",
     "moodle/PVA/SWEM_Block_3_Praesenzfolien.pdf",
-    "moodle/Moodle/55 NA 5.1 Pflichtenheft abschliessen - Baseline V1.0 und Abgabe.md",
-    "moodle/Moodle/54 PVA 5 Programm.md",
-    "moodle/Moodle/53 VA 5.3 Abschluss-Check und Baseline V0.5.md",
-    "moodle/Moodle/52 VA 5.2 Einführung und Betrieb spezifizieren.md",
-    "moodle/Moodle/51 VA 5.1 Von der Anforderung zur Prüfung.md",
-    "moodle/Moodle/45 NA 4.1 Modelle ins Pflichtenheft, Baseline V0.4.md",
-    "moodle/Moodle/44 PVA 4 Programm.md",
-    "moodle/Moodle/43 VA 4.3 Architektursicht und begründete Entscheidung.md",
-    "moodle/Moodle/42 VA 4.2 UML-Diagramme aus Ihrer Zerlegung.md",
-    "moodle/Lehrmittel/cpre_foundationlevel_syllabus_de_v.3.3.0.pdf",
-    "moodle/Lehrmittel/cpre_foundationlevel_handbook_de_v1.3.3.pdf",
-    "moodle/Lehrmittel/Pohl-Basiswissen Requiremens Engineering.pdf"
+    "moodle/Lehrmittel/cpre_foundationlevel_syllabus_de_v.3.3.0.pdf"
   ]
 }
