@@ -6,7 +6,7 @@ was dazukommt: Glossar · Anforderungstabelle mit Kennung, Art und Quelle
 auftrag:
   - "[[moodle/Moodle/23 VA 2.3 Glossar, Anforderungen und KI-Review|23 VA 2.3 Glossar, Anforderungen und KI-Review]]"
 ---
-  - **ELO** – ELO ist die Bewertung der Qualität eines Spielers aus seinen gespielten Partien, in diesem Pflichtenheft für Squash, und Player-rating ist dafür ein Synonym.
+  - **ELO** – ELO ist die Bewertung der Qualität eines Spielers aus seinen gespielten Partien. Player-rating und Bewertung sind dafür Synonyme.
   - **Stakeholder** – Ein Stakeholder ist eine Person oder Gruppe mit Interesse am Ergebnis des Vorhabens, als Beteiligte oder als Kapitalgeber.
   - **Hallenbetreiber** – Ein Hallenbetreiber ist eine Firma, die mindestens eine Squashhalle mit mindestens einem Court besitzt und diese vermietet.
   - **Squashhalle** – Eine Squashhalle ist die Halle eines Hallenbetreibers mit mindestens einem Court, und Halle ist dafür ein Synonym.
@@ -23,3 +23,5 @@ auftrag:
   - **Anmelden** – Mithilfe der Zugangsdaten auf den persönlichen Bereich einer App gelangen. Durch die Anmeldung erhält ein Spieler Einsicht in sein Profil, seine Spielhistorie und direkte Benachrichtigungen.
   - **Hallenreservation** – Die Hallenreservation wird in einem Drittsystem anhand eines API-Calls vorgenommen und blockiert die Halle zum vereinbarten Timeslot. Sie ist nötig, damit beide Spieler ihre Partie zum vereinbarten Zeitpunkt spielen können.
   - **Buchungsbestätigung** – Eine Buchungsbestätigung ist die automatische Rückmeldung eines Systems, die den Erfolg einer Partiebuchung bestätigt.
+  - **Spielstand** – Das Ergebnis einer gespielten Squash-Partie mit einem Sieger, dem Punktestand. Wird verwendet, um den Gewinner der Partie ins System zu erfassen. 
+  - **Platzreservation** – Eine Buchung, welche an den Hallenbetreiber geht und den Court für eine bevorstehende Partie zusichert.
