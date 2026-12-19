@@ -288,6 +288,29 @@ A-010 & Ein Spieler kann Sofortnachrichten an seinen Gegner senden. & 10s & Time
 
 
 \chapter{Use Cases und Szenarien}
+\section*{5.1 Use-Case-Diagramm}
+\addcontentsline{toc}{section}{5.1 Use-Case-Diagramm}
+
+% Mermaid-Quelltext, nicht als Bild gesetzt
+\begin{verbatim}
+flowchart TB
+    Spieler((Spieler))
+    subgraph Matchball
+        A([Anmeldung])
+        B([Partie suchen])
+        C([Partie abbrechen])
+        D([Ergebnis melden])
+        E([Partiedetails anzeigen])
+        F([Hallendetails anzeigen])
+    end
+    Spieler --> A
+    Spieler --> B
+    Spieler --> C
+    Spieler --> D
+    Spieler --> E
+    Spieler --> F
+\end{verbatim}
+
 \begingroup
 \footnotesize
 \setlength{\tabcolsep}{2pt}
@@ -305,6 +328,14 @@ Spieler & Partiesuche & Wähle einen Timeslot für eine Partie. & Bei mehr als 2
 \end{tabularx}
 \endgroup
 
+\section*{5.2 Alternativ- und Fehlerabläufe}
+\addcontentsline{toc}{section}{5.2 Alternativ- und Fehlerabläufe}
+
+\textbf{Slice Anmeldung.} Fehlerablauf. Der Spieler gibt Mailadresse und Passwort ein. Das System prüft die Zugangsdaten. Stimmen sie nicht, weist das System die Anmeldung ab. Das Profil wird nicht geladen.
+
+\textbf{Slice Partiesuche.} Fehlerablauf. Zwei Spieler wählen denselben Timeslot. Liegt der ELO-Abstand bei höchstens 200 Punkten, sendet das System die Buchung des Courts an den Hallenbetreiber. Liegt der Abstand darüber, wirft das System einen Fehler und setzt die Partiesuche fort. Eine Buchung geht nicht raus.
+
+\textbf{Ergebnis melden, Alternativablauf.} Beide Spieler tragen das Ergebnis ein. Stimmen die Meldungen überein, hinterlegt das System das Ergebnis und aktualisiert die ELO-Bewertung. Weichen die Meldungen ab, prüft das System den Spielstand nicht. Beide erhalten die Bewertung, als hätten sie die Partie gewonnen.
 
 \chapter{Akzeptanzkriterien}
 \textbf{Use-Case:} Daten zur gespielten Partie anzeigen \textbf{Akzeptanzkriterium:} Gegeben ein Spieler hat zuvor schon mindestens eine Partie gespielt, wenn er auf die Partiedetails klickt, dann kann er das Ergebnis, das Datum, den Namen seines Gegners und den Fortschritt seiner ELO-Bewertung sehen. Sobald beide Spieler das Ergebnis melden, aktualisiert das System die ELO-Bewertung beider Spieler. \textbf{[A-006]}
@@ -371,13 +402,33 @@ sequenceDiagram
     MB-->>S2: Partie bestätigt
 \end{verbatim}
 
+\subsection*{7.1.3 Partie}
+\addcontentsline{toc}{subsection}{7.1.3 Partie}
+
+Verhaltensmodell
+
+% Mermaid-Quelltext, nicht als Bild gesetzt
+\begin{verbatim}
+stateDiagram-v2
+    [*] --> Gesucht
+    Gesucht --> Bestätigt: Buchungsbestätigung da
+    Gesucht --> Storniert: kein Gegner bis 2h vorher
+    Bestätigt --> Abgebrochen: Spieler sagt ab
+    Bestätigt --> Laufend: Partie beginnt
+    Laufend --> Abgeschlossen: beide melden dasselbe
+    Laufend --> Abgeschlossen: Meldungen weichen ab
+    Abgeschlossen --> [*]
+    Abgebrochen --> [*]
+    Storniert --> [*]
+\end{verbatim}
+
 \section*{7.2 Architekturentscheid}
 \addcontentsline{toc}{section}{7.2 Architekturentscheid}
 
 \subsection*{7.2.1 Abweichende Meldung von Partieergebnis}
 \addcontentsline{toc}{subsection}{7.2.1 Abweichende Meldung von Partieergebnis}
 
-\textbf{Kontext:} Wenn eine Partie abgeschlossen ist, hat die App keine Möglichkeit den Spielstand zu prüfen und muss sich auf die Berichterstattung der Spieler verlassen. \textbf{Entscheidung:} Um Fehlmeldungen zu vermeiden wird die Rückmeldung \emph{beider} Spieler erwartet. \textbf{Status:} entschieden \textbf{Konsequenzen:} Wenn die Spieler sich nicht über das Spielergebnis der Partie einig sind, muss eine Abklärung stattfinden. In diesem Fall wird beiden Spieler vertraut und beide Spieler erhalten die Bewertung, als hätten sie die Partie gewonnen. Wenn ein Spieler immer wieder in diese Situation gerät, kann darauf geschlossen werden, dass er die Ursache ist und disziplinarische Massnahmen können eingeleitet werden.
+\textbf{Kontext:} Wenn eine Partie abgeschlossen ist, hat die App keine Möglichkeit den Spielstand zu prüfen und muss sich auf die Berichterstattung der Spieler verlassen. \textbf{Entscheidung:} Um Fehlmeldungen zu vermeiden wird die Rückmeldung \emph{beider} Spieler erwartet. \textbf{Status:} entschieden \textbf{Alternative:} Verworfen wird, dass eine Meldung genügt und der andere Spieler innert 24 Stunden widersprechen kann. Die Partie wäre dann auch ohne zweite Meldung abgeschlossen. Eine vergessene Meldung würde die ELO nicht mehr blockieren. Dafür verlöre ein Spieler, der nicht in die App schaut, Punkte, ohne selbst etwas gemeldet zu haben. \textbf{Konsequenzen:} Wenn die Spieler sich nicht über das Spielergebnis der Partie einig sind, muss eine Abklärung stattfinden. In diesem Fall wird beiden Spieler vertraut und beide Spieler erhalten die Bewertung, als hätten sie die Partie gewonnen. Wenn ein Spieler immer wieder in diese Situation gerät, kann darauf geschlossen werden, dass er die Ursache ist und disziplinarische Massnahmen können eingeleitet werden.
 
 \subsection*{7.2.2 Eigene Platzreservation}
 \addcontentsline{toc}{subsection}{7.2.2 Eigene Platzreservation}
@@ -408,6 +459,9 @@ Anforderung & Use Case & Akzeptanzkriterium \\
 \textbf{[A-006]} & Daten zur gespielten Partie anzeigen & Gegeben ein Spieler hat zuvor schon mindestens eine Partie gespielt, wenn er auf die Partiedetails klickt, dann kann er das Ergebnis, das Datum, den Namen seines Gegners und den Fortschritt seiner ELO-Bewertung sehen. Sobald beide Spieler das Ergebnis melden, aktualisiert das System die ELO-Bewertung beider Spieler. \\
 \textbf{[A-001]} & Anmeldung & Gegeben ein Spieler gibt Mailadresse und Passwort ein, wenn er sich anmeldet, dann prüft das System die Zugangsdaten. \\
 \textbf{[A-005]} & Partie abbrechen & Gegeben eine bestätigte Partie, wenn ein Spieler nicht teilnehmen kann, dann überträgt das System die Partie einem gleichwertigen Spieler. \\
+\textbf{[A-002]} & Partiesuche & Gegeben zwei Spieler sagen derselben Partie zu, wenn beide zugesagt haben, dann sendet das System eine Buchung des Courts an das System des Hallenbetreibers. \\
+\textbf{[A-003]} & Partiesuche & Gegeben die Buchung ist abgesendet, wenn der Status im System des Hallenbetreibers wechselt, dann zeigt das System beiden Spielern denselben Status. \\
+\textbf{[A-004]} & Partiesuche & Gegeben eine Buchungsbestätigung kommt aus dem System des Hallenbetreibers an, wenn das System sie erhält, dann zeigt es die Partie beiden Spielern als bestätigt an. \\
 \bottomrule
 \end{tabularx}
 \endgroup
@@ -435,6 +489,22 @@ Verletzungsgebühren werden verrechnet & Ein Spieler sagt eine vereinbarte Parti
 Anmeldung erfolgreich & Ein Spieler meldet sich mit Mailadresse und Passwort in der App an. Das System prüft die Zugangsdaten. Innerhalb 5 Sekunden wird sein Profil geladen und die App zeigt seinen Landingpage an. & Systemtest \\
 Buchung im System des Hallenbetreibers wird korrekt erfasst & Eine Partie wird zwischen zwei Spielern vereinbart und die Partie erscheint als bestätigt in Matchball. Dieselbe Buchung kann im System des Hallenbetreibers gefunden werden. & Integrationstest \\
 Statusverfolgung der Buchung im Fremdsystem & Eine Partie wird zwischen zwei Spielern vereinbart. Während der Bearbeitung der Buchung stimmt der angezeigte Status in Matchball mit dem Status im Fremdsystem überein. & Integrationstest \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{landscape}
+
+\begin{landscape}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\par\noindent\begin{tabularx}{\linewidth}{@{}Y Y l@{}}
+\toprule
+Akzeptanzkriterium & Testidee & Teststufe \\
+\midrule
+\textbf{[A-002]} Buchung an den Hallenbetreiber & Zwei Spieler sagen derselben Partie zu. Im System des Hallenbetreibers liegt danach eine Courtbuchung für diesen Timeslot. & Integrationstest \\
+\textbf{[A-003]} Status der Hallenreservation & Während die Buchung läuft, wechselt der Status im System des Hallenbetreibers. Beide Spieler sehen in Matchball denselben Status. & Integrationstest \\
+\textbf{[A-004]} Partie bestätigt anzeigen & Eine Buchungsbestätigung kommt aus dem System des Hallenbetreibers an. Beide Spieler sehen die Partie in Matchball als bestätigt. & Systemtest \\
 \bottomrule
 \end{tabularx}
 \endgroup
@@ -504,6 +574,14 @@ Die Tiefe mit welcher die App geplant ist erscheint mir beim Gegenlesen als ziem
 
 Stärken des Pflichtenhefts liegen in den Zusammenhängen, die mithilfe von Akzeptanzkriterien, funktionale und nicht-funktionale Anforderungen identifiziert werden konnten. Zudem hat das Pflichtenheft eine starke Vision und ein das Produkt, welches präsentiert wird ist durchaus marktfähig und könnte zum Erfolg kommen, wenn die Umsetzung sinnvoll durchgeführt wird. Zusätzlich ist die Skalierbarkeit von Matchball durchaus mit zu berücksichtigen, wenn die Matchball-App in der Lage ist mehrere Hallen zu unterstützen könnte hiermit die gesamte Stadt Bern, andere Grossstädte oder sogar landesweit eine einheitliche Plattform für Casual-Squash Spieler geboten werden, welche es in dieser Form noch nicht gibt. Auch international ist die Squash-Community gross und eine Selbstregistrierung für Hallenanbieter gäbe die Möglichkeit diese App in einem internationalen Format zu betreiben. Weiterlernen will ich, die Randsituationen und Race-Conditions genauer zu fassen, weil bisher vor allem der Schönwetterfall geplant ist. A-001, A-005 und A-006 sind geschlossen, die Kette passt zur Anforderung.
 
+\section*{10.3 Entscheidungsspur}
+\addcontentsline{toc}{section}{10.3 Entscheidungsspur}
+
+\textbf{Übernommen-weil.} A-001, A-006 und A-009. Die Prüfung der Zugangsdaten, die Aktualisierung der ELO nach beiden Meldungen und der Abbruch bei mehr als 200 ELO-Punkten stehen im Use Case, im Kriterium und in der Testidee. Die Ketten waren offen, deshalb sind sie geschlossen.
+
+\textbf{Teilweise-weil.} A-005. Kriterium und Testidee prüfen die Übertragung an einen gleichwertigen Spieler. Im Use Case steht das im Ergebnis. Die Schritte sagen nur das Abbrechen. Die Übertragung bleibt ein Satz, kein eigener Ablauf.
+
+\textbf{Verworfen-weil.} A-006. Eine Prüfung des Spielstands durch die App oder durch den Hallenbetreiber übernehme ich nicht. Die App sieht die Partie nicht, und die Halle führt kein Ergebnis. Es bleibt bei der Meldung beider Spieler.
 
 \chapter{Änderungsprotokoll}
 \begingroup
@@ -566,6 +644,21 @@ Datum & Hilfsmittel & Gefragt & Ausgabe & Eigenleistung & Art des Einsatzes \\
 18. Dez. 2026 & Grok Build & Glossar auf den Auftrag geschärft: mindestens 10 domänenscharfe Begriffe, je ein Satz, Synonyme festgelegt. Keine Neufassung des Pflichtenhefts. & 13 Begriffe aus Matchball und Kapitel 1. API, Frontend, Backend, GUI und UX entfernt. Keine Quellen. & Bedeutung aus dem bestehenden Text. Andere Kapitel unangetastet. & Korrekturvorschlag \\
 19. Dez. 2026 & Grok Build & Entwürfe zu Audit, Ketten A-001, A-005, A-006 und A-009, Kapitel 9 und Kapitel 10. & Der Assistent hat die Entwürfe verfasst. Die Ketten sind geschlossen. Änderungsprotokoll um je einen Satz zu V0.1 bis V0.5 ergänzt. & Nicolas prüft und passt an. & Korrekturvorschlag \\
 19. Dez. 2026 & Grok Build & Markdown-Kapitel in latex/Pflichtenheft.tex übertragen und Pflichtenheft.pdf erzeugen. & latex/Pflichtenheft.tex und Pflichtenheft.pdf. & Nicolas prüft das PDF. & Formatierung \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{landscape}
+
+\begin{landscape}
+\begingroup
+\singlespacing
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\par\noindent\begin{tabularx}{\linewidth}{@{}P{2.3cm} P{2.4cm} Y Y Y P{3.0cm}@{}}
+\toprule
+Datum & Hilfsmittel & Gefragt & Ausgabe & Eigenleistung & Art des Einsatzes \\
+\midrule
+19. Dez. 2026 & Grok Build, Gemini & Urteil von Grok und Gemini gegen die Rubrik. & Die Lücken sind nachgezogen: Use-Case-Diagramm, Alternativ- und Fehlerabläufe, Verhaltensdiagramm, verworfene Alternative in 7.2.1, Trace zu A-002, A-003 und A-004, Entscheidungsspur in Kapitel 10. Seite 27. & Nicolas entscheidet, die Lücken nachzuziehen. Der Assistent pflegt sie autonom. Nicolas prüft. & Korrekturvorschlag \\
 \bottomrule
 \end{tabularx}
 \endgroup

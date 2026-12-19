@@ -44,12 +44,29 @@ sequenceDiagram
     MB-->>S2: Partie bestätigt
 ```
 
+### 7.1.3 Partie
+==🔵Verhaltensmodell==
+
+```mermaid
+stateDiagram-v2
+    [*] --> Gesucht
+    Gesucht --> Bestätigt: Buchungsbestätigung da
+    Gesucht --> Storniert: kein Gegner bis 2h vorher
+    Bestätigt --> Abgebrochen: Spieler sagt ab
+    Bestätigt --> Laufend: Partie beginnt
+    Laufend --> Abgeschlossen: beide melden dasselbe
+    Laufend --> Abgeschlossen: Meldungen weichen ab
+    Abgeschlossen --> [*]
+    Abgebrochen --> [*]
+    Storniert --> [*]
+```
 
 ## 7.2 Architekturentscheid
 ### 7.2.1 Abweichende Meldung von Partieergebnis
 **Kontext:** Wenn eine Partie abgeschlossen ist, hat die App keine Möglichkeit den Spielstand zu prüfen und muss sich auf die Berichterstattung der Spieler verlassen. 
 **Entscheidung:** Um Fehlmeldungen zu vermeiden wird die Rückmeldung _beider_ Spieler erwartet. 
 **Status:** entschieden
+**Alternative:** Verworfen wird, dass eine Meldung genügt und der andere Spieler innert 24 Stunden widersprechen kann. Die Partie wäre dann auch ohne zweite Meldung abgeschlossen. Eine vergessene Meldung würde die ELO nicht mehr blockieren. Dafür verlöre ein Spieler, der nicht in die App schaut, Punkte, ohne selbst etwas gemeldet zu haben.
 **Konsequenzen:** Wenn die Spieler sich nicht über das Spielergebnis der Partie einig sind, muss eine Abklärung stattfinden. In diesem Fall wird beiden Spieler vertraut und beide Spieler erhalten die Bewertung, als hätten sie die Partie gewonnen. Wenn ein Spieler immer wieder in diese Situation gerät, kann darauf geschlossen werden, dass er die Ursache ist und disziplinarische Massnahmen können eingeleitet werden. 
 
 ### 7.2.2 Eigene Platzreservation
