@@ -19,7 +19,7 @@ Freunde, Squash-Bekanntschaften und Verwandte werden zur Nutzung der App animier
 
 Für den Betrieb prüfe ich am Tag nach dem Start die Hallenbuchungen gegen die eigene Platzreservation.
 
-Für den Support gehen Störungen an mein persönliches Mail-Postfach. Ich antworte innert eines Werktags.
+Für den Support gehen Störungen an mein persönliches Mail-Postfach. Ich antworte innert 2h nach Erfassen der Supportmeldung.
 
 Für die Fachabteilung gilt der Pilot, wenn Freunde eine Partie buchen und spielen. Ich breche ab, wenn eine bestätigte Partie ohne Court stattfindet. 
 
