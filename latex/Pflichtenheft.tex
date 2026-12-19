@@ -1,0 +1,574 @@
+% Pflichtenheft Matchball
+% Aufbau nach moodle/ffhs-latex-template.md
+% (yannikstauffer/ffhs-latex-template, Commit ca2bd9ac2505fcdeeeaa1001fa1bda09739b1a4d).
+% Die Kapiteltexte stammen aus den Markdown-Dateien im Repo-Root.
+% Mermaid bleibt Quelltext, kein Bild.
+%
+% Aufruf. Die PDF schreibt latexmk ins Projektroot, aux/log/toc bleiben hier:
+%   latexmk -cd -pdf Pflichtenheft.tex
+\documentclass[11pt,a4paper]{scrreprt}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[left=3cm,right=2.5cm,top=3cm,bottom=2.5cm]{geometry}
+\usepackage[onehalfspacing]{setspace}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{pdflscape}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage[hidelinks]{hyperref}
+
+\setkomafont{disposition}{\normalfont\bfseries}
+\addtokomafont{chapter}{\fontsize{16}{19}\selectfont}
+\addtokomafont{section}{\fontsize{14}{17}\selectfont}
+\addtokomafont{subsection}{\fontsize{13}{16}\selectfont}
+\RedeclareSectionCommand[beforeskip=.5\baselineskip,afterskip=.5\baselineskip]{chapter}
+\RedeclareSectionCommand[beforeskip=.5\baselineskip,afterskip=.5\baselineskip]{section}
+\RedeclareSectionCommand[beforeskip=.5\baselineskip,afterskip=.5\baselineskip]{subsection}
+\pagestyle{plain}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{minipage}[t]{0.48\textwidth}
+{\Large\bfseries FFHS}
+\end{minipage}
+\begin{minipage}[t]{0.48\textwidth}
+\begin{flushright}
+Fernfachhochschule Schweiz\\
+Software Engineering Management
+\end{flushright}
+\end{minipage}
+
+\vspace{4cm}
+\begin{center}
+{\Huge\bfseries Pflichtenheft Matchball\par}
+\vspace{0.8cm}
+{\Large Semesterarbeit\par}
+\vspace{2.5cm}
+{\Large\bfseries Nicolas Coffez\par}
+\vfill
+{\large \today\par}
+\end{center}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\chapter{Vision und Stakeholder}
+\section*{1.1 Vision}
+\addcontentsline{toc}{section}{1.1 Vision}
+
+Wer Squash spielen will, spielt regelmässig gegen jemanden auf dem eigenen Niveau, auch ausserhalb seines Freundeskreises. Dadurch geht man häufiger aus dem Haus, bewegt sich mehr und kann seinen Fortschritt sehen. Mit der App Matchball ergreife ich die Initiative und biete eine Plattform für Casual-Spieler an.
+
+\section*{1.2 Stakeholder}
+\addcontentsline{toc}{section}{1.2 Stakeholder}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\par\noindent\begin{tabularx}{\linewidth}{@{}P{2.3cm} Y Y P{1.3cm} P{1.4cm} P{1.5cm}@{}}
+\toprule
+Stakeholder & Kerninteresse & Wenn übergangen & Haltung & Einfluss & Interesse \\
+\midrule
+Spieler & Passende Gegner und ein passendes Zeitfenster finden. Das eigene Spiel verbessern. & Reklamiert, bewertet schlecht oder nutzt die App nicht mehr. Spielt sonst gegen Freunde. & Dafür & Hoch & Hoch \\
+Hallenbetreiber & Hohe Hallenauslastung & Weigert sich, Partien zu hosten. Lebt sonst von Direktbuchungen und Klubmiete. & Dagegen & Hoch & Hoch \\
+Investoren & Eingesetztes Geld soll Einnahmen bringen. Mehr Spieler. Die Provision der Halle bleibt bei Matchball. & Ziehen das Geld ab. Das kann die Existenz kosten. & Dafür & Hoch & Gering \\
+Squash-Vereine & Mitglieder sammeln Spielerfahrung gegen gleichwertige Gegner. & Weigern sich, die App zu nutzen, oder vereinbaren Partien ausserhalb. & Neutral & Mittel & Hoch \\
+Coaches & Spieler lernen aus den Partien, was sie besser machen können. & Raten ihren Spielern von der App ab. & Dafür & Gering & Hoch \\
+CEO & Die App soll so viel Erfolg haben, dass Ausgaben und eingesetzte Zeit sich lohnen und ich mich weiter darauf konzentrieren kann. & Pivotiert und sucht einen anderen Weg. Die App läuft weiter. & Dafür & Hoch & Hoch \\
+Hosting- und Backendanbieter & Will für den Traffic bezahlt werden. & Ohne ihn kommt keine Partie zustande. & Neutral & Hoch & Gering \\
+Anbieter der Squashhallen-API & Wenig Aufwand fürs Personal. Partien direkt, fehlerfrei und ohne Doppelbuchung im eigenen System. & Ohne ihn kommt keine Partie zustande. & Neutral & Hoch & Gering \\
+Entwickler & Die App soll einfach genug zu konfigurieren und zu warten sein. Der Spielbetrieb bleibt ungestört, und die App kann weiter verbessert werden. & Der Spielbetrieb leidet. Es braucht mehr Aufwand und zusätzliche Entwickler. & Dafür & Hoch & Hoch \\
+Datenschutz\-aufsicht & Personendaten werden rechtmässig bearbeitet. Ein Leck wird behoben. & Kann die Bearbeitung untersagen. Das Verlinken von Spielern ist damit nicht verboten. & Neutral & Hoch & Gering \\
+Apple & Will Einnahmen, wenn in der App etwas Digitales verkauft wird. & Hält die App aus dem Store, sobald ein Abo an der Kasse vorbeigeht. Für die Partie in der Halle nicht. & Neutral & Hoch & Gering \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\subsection*{1.2.1 Stakeholder-Konflikte}
+\addcontentsline{toc}{subsection}{1.2.1 Stakeholder-Konflikte}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\par\noindent\begin{tabularx}{\linewidth}{@{}P{3.4cm} Y Y@{}}
+\toprule
+\textbf{Stakeholder} & \textbf{Konflikt} & \textbf{Konfliktart nach Pohl/Rupp} \\
+\midrule
+Spieler und Investoren & Die Spieler möchten gerne möglichst kostengünstig ein Spiel durchführen können. Dieses Interesse steht im Konflikt zu den Investoren, welche den Gewinn maximieren möchten. & Interessenskonflikt (Pohl \& Rupp, 2021, Abschnitt 4.3.2, S. 138): subjektiv oder objektiv verschiedene Interessen oder Ziele der Stakeholder. \\
+Spieler und Hallenbetreiber & Die Spieler bevorzugen Stosszeiten für die persönliche Planung, Hallenbetreiber möchten aber wenn möglich, dass die Spiele zu Randzeiten platziert werden, da so die Hallenauslastung maximiert werden kann. & Interessenskonflikt (Pohl \& Rupp, 2021, Abschnitt 4.3.2, S. 138): subjektiv oder objektiv verschiedene Interessen oder Ziele der Stakeholder. \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+Pohl, K. \& Rupp, C. (2021). \emph{Basiswissen Requirements Engineering} (5. Aufl.). dpunkt. 02 Literatur Hilfsmittel-Tabelle-Zitate
+
+\section*{1.3 Kontext und Randbedingungen}
+\addcontentsline{toc}{section}{1.3 Kontext und Randbedingungen}
+
+Hallen können Partien verweigern, wenn sie einen Exklusivvertrag mit einem Konkurrenten haben. Dass die Partie über Matchball zustande kam, lässt sich bei unbekannten Spielern nicht verbergen.
+
+Spieler miteinander zu verbinden ist nicht verboten. Die Datenschutzaufsicht kann die Bearbeitung von Personendaten untersagen, etwa nach einem Leck, nicht die Idee der App. Apple ist keine Behörde. Apple kann die App aus dem Store halten, wenn ein digitaler Verkauf an der Kasse von Apple vorbeigeht. Eine Partie in der Halle ist eine Leistung ausserhalb der App. Geld fliesst in der ersten Version nur für diese Partie. Ein Abo mit vergünstigten Partiegebühren oder einer Nutzungspauschale kommt später. Es wäre ein digitales Gut. Dann will Apple seinen Anteil.
+
+\section*{1.4 Stakeholder-Map}
+\addcontentsline{toc}{section}{1.4 Stakeholder-Map}
+
+\textbf{Ermittlungsziele}
+
+1. Erlaubt die Schnittstelle eine Reservation ohne Zahlung, und kann diese Reservation wieder storniert werden? Gefragt wird der Anbieter der Squashhallen-API. Beantwortet ist die Frage, wenn er das bestätigt oder ausschliesst. Davon hängt ab, ob A-004 und A-023 so bleiben. 2. Welche Stornofrist gilt für eine Buchung, und setzt die Halle eine Stornogebühr? Gefragt wird der Hallenbetreiber. Beantwortet ist die Frage, wenn die Halle Frist und Gebühr nennt. Davon hängt der Absage-Baum ab. 3. Nimmt eine Halle Partien von Matchball auf, und zahlt sie eine Provision für eine Randzeit oder für eine bevorzugte Nennung? Gefragt wird der Hallenbetreiber. Beantwortet ist die Frage, wenn eine Halle zusagt oder ablehnt. Davon hängt der Entscheid unten ab.
+
+\textbf{Konflikt und Entscheid}
+
+Hallenbetreiber leisten den grössten Widerstand, weil Matchball ihr Geschäftsmodell durcheinanderbringt. Eine Vermittlung kann die Belegung verbessern und den Aufwand für die Buchung senken. Den Vorteil muss man ihnen in Verkaufsgesprächen erst zeigen.
+
+Entscheid: Einigung. Der Widerstand wird nicht überstimmt. Die Gespräche zeigen, dass die Halle weniger administriert und die Belegung lenken kann. Der Ablauf, der dabei verkauft wird, steht in UC-01.
+
+Variable Preise für Zeitfenster und die Promotion einer Halle sind zwei Werkzeuge des Hallenbetreibers. Beide verbessern die Auslastung. Matchball setzt die Miete nicht. Es verrechnet die Hallenmiete den Spielern weiter. Ein variabler Preis gilt nur, wenn der Hallenbetreiber ihn setzt. Der Spieler kann dann eine günstigere Halle wählen und so den Preis der Partie senken.
+
+Matchball verdient nicht an den Spielern. Der Spieler zahlt die normale Hallenmiete, sofern sie den geläufigen Preisen des Hallenbetreibers entspricht. Die Halle kann eine Provision zahlen, wenn eine Randzeit gebucht wird oder wenn sie gegen Bezahlung bevorzugt vorgeschlagen wird. Die Provision bleibt bei Matchball. Die erste Version lenkt bereits, weil Platz und Zeit ohnehin gewählt werden. Ziel ist, die Anzahl der gespielten Partien zu maximieren. Davon sollen Spieler, Hallenbetreiber und Matchball GmbH profitieren.
+
+\section*{1.5 Vorgehen}
+\addcontentsline{toc}{section}{1.5 Vorgehen}
+
+Die reine Form, die dazu passen würde, ist partizipativ (stakeholder-orientiert). Ich kann schon Annahmen treffen, weil andere Teams dasselbe wollen. Darum baue ich zuerst die Werkzeuge und gehe danach mit den Stakeholdern weiter. Das ist die produktorientierte Konfiguration (Pohl \& Rupp, 2021, Abschnitt 5.3.3): iterativ, explorativ und marktorientiert. Marktorientiert benennt die Zielfacette, nicht die Konfiguration. Für den ersten Bau reicht die Zeit. Die Stakeholder sind zahlreich und erreichbar, aber nicht im ersten Schritt. Die Unsicherheit im Thema ist deshalb gering. Die Zeitfacette weicht ab, weil die Stakeholder erst in der zweiten Phase dazukommen.
+
+\section*{1.6 Erste Zerlegung und MVP}
+\addcontentsline{toc}{section}{1.6 Erste Zerlegung und MVP}
+
+\subsection*{Version 0.1}
+\addcontentsline{toc}{subsection}{Version 0.1}
+
+In der Version 0.1 wird ein erstes GUI für die App gebaut. Zur Verfügung stehen lediglich eine Squashhalle und ihre Courts. Wählen zwei Spieler denselben Timeslot und ist mindestens ein Court frei, löst eine Funktion im Backend ein Match aus, und beide werden informiert. Die Buchung wird automatisch ins Buchungssystem der Squashhalle verbucht. Die Spieler bezahlen die Partie vor Ort. Am Ende ihrer Partie werden beide aufgefordert, das Spielergebnis zu liefern.
+
+\begin{itemize}
+\item (Epic) Login, Logout und User account verwalten
+\begin{itemize}
+\item (Story) Als User will ich ein neues Konto anlegen können, um meine Benutzerdaten zu verwalten.
+\item (Story) Als User will ich mich mit meinem Konto anmelden können.
+\item (Story) Als User will ich mich abmelden können.
+\item (Story) Als User möchte ich in der Lage sein, mein Konto zu löschen und die Daten dauerhaft zu vernichten.
+\end{itemize}
+\item Hallenbuchung an externes System übergeben
+\begin{itemize}
+\item (Story) Als Hallenbetreiber will ich über eine bevorstehende Buchung informiert werden, ohne die Buchung manuell ins System verbuchen zu müssen.
+\item (Story) Als Hallenbetreiber möchte ich über stornierte Partien zeitnah informiert werden.
+\end{itemize}
+\item (Epic) Partien durchführen
+\begin{itemize}
+\item (Story) Als Spieler möchte ich eine Partie buchen können und gegen einen anderen Spieler gematcht werden.
+\item (Story) Als Spieler möchte ich eine Partie stornieren können.
+\item (Story) Als Spieler möchte ich zuvor gespielte Partien in meinem Profil anschauen können.
+\item (Story) Als Anwender möchte ich das Profil eines anderen Spielers aufrufen können.
+\item (Story) Als Spieler möchte ich das Ergebnis einer Partie melden können.
+\end{itemize}
+\end{itemize}
+\textbf{Version 0.2} Die Version 0.2 fügt die Möglichkeit hinzu, einen Timeslot zu abonnieren und somit automatisch für Matches angemeldet zu werden. In diesem Fall muss der Spieler erst die Partie bestätigen, bevor die Halle gebucht wird. Im Profil wird die Spielhistorie angezeigt. Ein Player-rating (ELO) wird aus den gespielten Partien berechnet. Spieler mit ähnlicher Bewertung werden eher gematcht. Die Ratingzunahme hängt vom relativen Level des Gegners ab.
+
+In der Version 0.2 können Spieler andere in den eigenen Freundeskreis aufnehmen. Sie können dem bevorstehenden Gegner Nachrichten senden. Dieser Chat entspricht in etwa dem Chat in einer App wie Airbnb und stellt sicher, dass der Gegenspieler informiert ist, wenn es Planänderungen oder weitere Abklärungen gibt.
+
+\textbf{MVP --- was wegfällt, und warum}
+
+Im MVP verzichte ich bewusst auf die Anbindung an mehrere Hallen mit mehreren Anbietern. Das verkompliziert den ganzen Sachverhalt, ohne zusätzliche Erkenntnisse über die Akzeptanz der App und die Tauglichkeit der verschiedenen Fähigkeiten zu liefern.
+
+\textbf{Annahme:} Spieler buchen eine Partie, auch wenn nur eine Halle angebunden ist. Ob sich das System auf mehrere Hallen skalieren lässt und ob die APIs der Hallenanbieter in Bern zuverlässig buchen, prüft dieser Schnitt nicht.
+
+\section*{1.7 Artefakt-Roadmap}
+\addcontentsline{toc}{section}{1.7 Artefakt-Roadmap}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\par\noindent\begin{tabularx}{\linewidth}{@{}P{3.6cm} Y P{4.4cm}@{}}
+\toprule
+Artefakt & Wofür nötig & Bis wann grob \\
+\midrule
+Glossar & Begriffsdefinition im Pflichtenheft. & Wächst mit dem Dokument mit, erste Fassung in Baseline v0.2 \\
+Anforderungstabelle & Anforderungen an das Produkt identifizieren und zuordnen können. & Baseline v0.2 \\
+Use-Cases & Einsatzsituationen der App identifizieren. Erfolgskontrolle, Testing, Anforderungserhebung. & Baseline v0.3 \\
+Akzeptanzkriterien & Kontrolle der gelieferten Features & Baseline v0.3 \\
+Architekturentscheid & Toolgerüst und Zusammenhang verstehen & Baseline v0.4 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+
+\clearpage
+\begin{landscape}
+\begingroup
+\let\clearpage\relax
+\let\cleardoublepage\relax
+\chapter{Funktionale Anforderungen}
+\endgroup
+\section*{2.1 Anforderungstabelle}
+\addcontentsline{toc}{section}{2.1 Anforderungstabelle}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\par\noindent\begin{tabularx}{\linewidth}{@{}l Y l l l@{}}
+\toprule
+\textbf{Kennung} & Anforderung & Quelle & Art & Status \\
+\midrule
+A-001 & Sobald ein Spieler sich anmeldet, muss das System die Zugangsdaten des Spielers prüfen. & Datenschutz-aufsicht & funktional & akzeptiert \\
+A-002 & Falls zwei Spieler einer Partie zusagen, muss das System eine Buchung des Courts im System des Hallenbetreibers absenden. & Hallenbetreiber & funktional & akzeptiert \\
+A-003 & Falls zwei Spieler einer Partie zusagen, sollte das System beiden Spielern den Status der Hallenreservation im fremden System anzeigen. & Spieler & funktional & akzeptiert \\
+A-004 & Falls eine Buchungsbestätigung aus dem System eines Hallenbetreibers ankommt, muss das System die Partie beiden Spielern als bestätigt anzeigen. & Spieler & funktional & akzeptiert \\
+A-005 & Falls ein Spieler nicht an einer bestätigten Partie teilnehmen kann, kann das System die Partie einem gleichwertigen Spieler übertragen. & Gegenspieler & funktional & vorgeschlagen \\
+A-006 & Sobald beide Spieler das Ergebnis ihrer Partie melden, muss das System die ELO-Bewertung beider Spieler aktualisieren. & Spieler & funktional & akzeptiert \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{landscape}
+
+\section*{2.2 User-Stories}
+\addcontentsline{toc}{section}{2.2 User-Stories}
+
+\begin{itemize}
+\item Als Spieler möchte ich gegen andere Spieler meines Niveaus gematcht werden, um Fortschritte zu machen, ohne demotiviert zu werden.
+\item Als Hallenbetreiber möchte ich Buchungen für Timeslots ausserhalb der Stosszeiten erhalten, um die Auslastung meiner Halle zu erhöhen.
+\end{itemize}
+
+
+\clearpage
+\begin{landscape}
+\begingroup
+\let\clearpage\relax
+\let\cleardoublepage\relax
+\chapter{Nicht-funktionale Anforderungen}
+\endgroup
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\par\noindent\begin{tabularx}{\linewidth}{@{}l Y P{3.8cm} P{4.4cm} P{3.6cm}@{}}
+\toprule
+\textbf{Kennung} & Qualitätsanforderung & Schwelle & Messmethode & Last \\
+\midrule
+A-007 & Eine Buchungsbestätigung wird bei erfolgreicher Courtbuchung erhalten. & 5min nach Platzreservation & Zeitmessung in Backend-Funktion & 3 gleichzeitige Buchungen \\
+A-008 & Eine Partiesuche wird kurz vor Partiebeginn automatisch storniert, wenn kein Gegenspieler gefunden wurde. & 2h vor Partiebeginn & Zeitmessung bis zum Ablauf der Partiesuche & 100 gleichzeitige Partien \\
+A-009 & Ein Spieler wird jeweils nur gegen Gegenspieler ähnlichen Niveaus gematcht. & 200 ELO-Punkte Differenz & Automatische Kontrolle vor Courtreservation & 200 gleichzeitige Kontrollen \\
+A-010 & Ein Spieler kann Sofortnachrichten an seinen Gegner senden. & 10s & Timeout bei Übermittlungsfehler & 500 gleichzeitige Nachrichten \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{landscape}
+
+
+\chapter{Glossar}
+\begin{itemize}
+\item \textbf{ELO} -- ELO ist die Bewertung der Qualität eines Spielers aus seinen gespielten Partien. Player-rating und Bewertung sind dafür Synonyme.
+\item \textbf{Stakeholder} -- Ein Stakeholder ist eine Person oder Gruppe mit Interesse am Ergebnis des Vorhabens, als Beteiligte oder als Kapitalgeber.
+\item \textbf{Hallenbetreiber} -- Ein Hallenbetreiber ist eine Firma, die mindestens eine Squashhalle mit mindestens einem Court besitzt und diese vermietet.
+\item \textbf{Squashhalle} -- Eine Squashhalle ist die Halle eines Hallenbetreibers mit mindestens einem Court, und Halle ist dafür ein Synonym.
+\item \textbf{Court} -- Ein Court ist der einzelne Spielraum für Squash in einer Squashhalle, nach dem Standard der Squash-Föderation, und wird für eine fixe Dauer vermietet.
+\item \textbf{Timeslot} -- Ein Timeslot ist die Vermietungsdauer eines Courts, in der Regel 45 Minuten und in manchen Hallen 60 Minuten, und Slot ist dafür ein Synonym.
+\item \textbf{Spieler} -- Ein Spieler ist die Person, die auf Matchball eine Partie sucht, bucht und spielt.
+\item \textbf{Casual-Spieler} -- Ein Casual-Spieler ist ein Spieler, der regelmässig auf dem eigenen Niveau spielt, auch ausserhalb des Freundeskreises.
+\item \textbf{Partie} -- Eine Partie ist das Squashspiel zweier Spieler auf einem Court, das gebucht wird und mit einem Spielergebnis endet.
+\item \textbf{Match} -- Ein Match ist die Zusammenführung zweier Spieler zu einer Partie.
+\item \textbf{Buchung} -- Eine Buchung ist die Reservierung eines Courts für eine Partie in der Squashhalle, und Reservation ist dafür ein Synonym.
+\item \textbf{Spielergebnis} -- Ein Spielergebnis ist der von den beiden Spielern gemeldete Ausgang einer Partie, und Ergebnis ist dafür ein Synonym.
+\item \textbf{Provision} -- Eine Provision ist das Entgelt, das der Hallenbetreiber an Matchball zahlt, wenn eine Randzeit gebucht wird oder die Halle gegen Bezahlung bevorzugt vorgeschlagen wird.
+\item \textbf{Zugangsdaten} -- Kombination aus Benutzernamen und Passwort, die einem Anwender ermöglicht, sich mit seinem Konto anzumelden.
+\item \textbf{Anmelden} -- Mithilfe der Zugangsdaten auf den persönlichen Bereich einer App gelangen. Durch die Anmeldung erhält ein Spieler Einsicht in sein Profil, seine Spielhistorie und direkte Benachrichtigungen.
+\item \textbf{Hallenreservation} -- Die Hallenreservation wird in einem Drittsystem anhand eines API-Calls vorgenommen und blockiert die Halle zum vereinbarten Timeslot. Sie ist nötig, damit beide Spieler ihre Partie zum vereinbarten Zeitpunkt spielen können.
+\item \textbf{Buchungsbestätigung} -- Eine Buchungsbestätigung ist die automatische Rückmeldung eines Systems, die den Erfolg einer Partiebuchung bestätigt.
+\item \textbf{Spielstand} -- Das Ergebnis einer gespielten Squash-Partie mit einem Sieger, dem Punktestand. Wird verwendet, um den Gewinner der Partie ins System zu erfassen.
+\item \textbf{Platzreservation} -- Eine Buchung, welche an den Hallenbetreiber geht und den Court für eine bevorstehende Partie zusichert.
+\end{itemize}
+
+
+\chapter{Use Cases und Szenarien}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\par\noindent\begin{tabularx}{\linewidth}{@{}l P{4.2cm} Y Y@{}}
+\toprule
+Akteur & Auslöser & Normalablauf in Schritten & Ergebnis \\
+\midrule
+Spieler & Klick auf Partie aus Spielhistorie & Navigiere in der App auf Profil > Spielhistorie, klicke auf eine Partie und zeige Details an. & Daten zur gespielten Partie werden angezeigt: Gegner, Ergebnis, Datum, ELO-Entwicklung. \\
+Spieler & Storno einer geplanten Partie & Navigiere auf Partien > Bevorstehende Partien. Klicke auf eine bevorstehende Partie und wähle im Menü "abbrechen". & Die Partie wird abgebrochen, die Courtreservation wird storniert und der Gegenspieler wird informiert. Das System überträgt die Partie einem gleichwertigen Spieler. \\
+Spieler & Partie ist zu Ende gespielt & Navigiere auf Partien > Laufende Partie. Wähle Partie abschliessen, trage Ergebnis ein und bestätige. & Das Spielergebnis wird hinterlegt und die ELO-Bewertung der beiden Spieler wird aktualisiert. \\
+Spieler & Navigation in der App & Navigiere auf Hallen, klicke auf Details anzeigen. & Zeigt Details zur gewählten Halle an: Öffnungszeiten, Anzahl Courts, Kontaktnummer, allfällige Anleitung, Zutrittscode. \\
+Spieler & Anmeldung & Navigiere zur Anmeldung, gib Mailadresse und Passwort ein und bestätige. & Das System prüft die Zugangsdaten des Spielers. \\
+Spieler & Partiesuche & Wähle einen Timeslot für eine Partie. & Bei mehr als 200 ELO Abstand wirft das System einen Fehler und die Partiesuche wird fortgesetzt. \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+
+\chapter{Akzeptanzkriterien}
+\textbf{Use-Case:} Daten zur gespielten Partie anzeigen \textbf{Akzeptanzkriterium:} Gegeben ein Spieler hat zuvor schon mindestens eine Partie gespielt, wenn er auf die Partiedetails klickt, dann kann er das Ergebnis, das Datum, den Namen seines Gegners und den Fortschritt seiner ELO-Bewertung sehen. Sobald beide Spieler das Ergebnis melden, aktualisiert das System die ELO-Bewertung beider Spieler. \textbf{[A-006]}
+
+\textbf{Use-Case:} Partie abbrechen \textbf{Akzeptanzkriterium:} Gegeben ein Spieler sagt eine Partie ab wenn bereits eine Hallenreservation erfolgt war, dann sendet das System automatisch ein Storno für die Courtreservation ans System des Hallenbetreibers. \textbf{[A-005]}
+
+\textbf{Use-Case:} Partie abbrechen \textbf{Akzeptanzkriterium:} Gegeben ein Spieler sagt eine Partie ab wenn er bereits einem Gegenspieler zugewiesen war, dann sendet das System automatisch eine Information an den Gegenspieler. \textbf{[A-005]}
+
+\textbf{Use-Case:} Partie abbrechen \textbf{Akzeptanzkriterium:} Gegeben eine bestätigte Partie, wenn ein Spieler nicht teilnehmen kann, dann überträgt das System die Partie einem gleichwertigen Spieler. \textbf{[A-005]}
+
+\textbf{Use-Case:} Hallendetails anzeigen \textbf{Akzeptanzkriterium:} Gegeben ein Spieler muss Kontakt zum Hallenbetreiber aufnehmen, wenn er in der App auf eine Partie navigiert, dann ist er in der Lage die Kontaktdaten des Hallenbetreibers ausfindig zu machen.
+
+\textbf{Use-Case:} Anmeldung \textbf{Akzeptanzkriterium:} Gegeben ein Spieler gibt Mailadresse und Passwort ein, wenn er sich anmeldet, dann prüft das System die Zugangsdaten. \textbf{[A-001]}
+
+\textbf{Use-Case:} Matching nach ELO-Skala \textbf{Akzeptanzkriterium:} Gegeben eine Partie zwischen zwei Spielern wurde gefunden, wenn beide Spieler mehr als 200 ELO Abstand haben, dann wirft das System einen Fehler und die Partiesuche wird fortgesetzt. \textbf{[A-009]}
+
+
+\chapter{Modelle und Architekturentscheid}
+\section*{7.1 UML-Modell}
+\addcontentsline{toc}{section}{7.1 UML-Modell}
+
+\subsection*{7.1.1 Hallenbuchung}
+\addcontentsline{toc}{subsection}{7.1.1 Hallenbuchung}
+
+statisches Modell
+
+% Mermaid-Quelltext, nicht als Bild gesetzt
+\begin{verbatim}
+classDiagram
+    Spieler "1" --> "*" Partie : spielt
+    Partie "1" --> "1" Buchung : hat
+    Buchung "1" --> "1" Court : belegt
+    Hallenbetreiber "1" --> "*" Court : betreibt
+    class Spieler {
+        name
+        elo
+    }
+    class Partie {
+        datum
+        niveau
+    }
+\end{verbatim}
+
+\subsection*{7.1.2 Partiesuche}
+\addcontentsline{toc}{subsection}{7.1.2 Partiesuche}
+
+dynamisches Modell
+
+% Mermaid-Quelltext, nicht als Bild gesetzt
+\begin{verbatim}
+sequenceDiagram
+    actor S1 as Spieler 1
+    actor S2 as Spieler 2
+    participant MB as Matchball
+    participant API as Hallen-API
+
+    S1->>MB: Timeslot wählen
+    S2->>MB: Selben Timeslot wählen
+    MB->>MB: ELO-Differenz prüfen (<= 200)
+    MB->>API: Court-Reservation anfragen
+    API-->>MB: Buchungsbestätigung
+    MB->>MB: Reservation speichern
+    MB-->>S1: Partie bestätigt
+    MB-->>S2: Partie bestätigt
+\end{verbatim}
+
+\section*{7.2 Architekturentscheid}
+\addcontentsline{toc}{section}{7.2 Architekturentscheid}
+
+\subsection*{7.2.1 Abweichende Meldung von Partieergebnis}
+\addcontentsline{toc}{subsection}{7.2.1 Abweichende Meldung von Partieergebnis}
+
+\textbf{Kontext:} Wenn eine Partie abgeschlossen ist, hat die App keine Möglichkeit den Spielstand zu prüfen und muss sich auf die Berichterstattung der Spieler verlassen. \textbf{Entscheidung:} Um Fehlmeldungen zu vermeiden wird die Rückmeldung \emph{beider} Spieler erwartet. \textbf{Status:} entschieden \textbf{Konsequenzen:} Wenn die Spieler sich nicht über das Spielergebnis der Partie einig sind, muss eine Abklärung stattfinden. In diesem Fall wird beiden Spieler vertraut und beide Spieler erhalten die Bewertung, als hätten sie die Partie gewonnen. Wenn ein Spieler immer wieder in diese Situation gerät, kann darauf geschlossen werden, dass er die Ursache ist und disziplinarische Massnahmen können eingeleitet werden.
+
+\subsection*{7.2.2 Eigene Platzreservation}
+\addcontentsline{toc}{subsection}{7.2.2 Eigene Platzreservation}
+
+\textbf{Kontext:} Jede Partie benötigt eine Court-Reservation, damit die Spieler zum vereinbarten Zeitpunkt gegeneinander antreten können. \textbf{Entscheidung:} Matchball trackt die Platzreservation selbst. \textbf{Status:} entschieden \textbf{Alternative:} Verworfen wird die Hallen-API, also das System des Hallenbetreibers, als alleinige Source of Truth. Die Reservation würde nur dort geregelt. \textbf{Konsequenzen:} Wenn lediglich auf das Buchungssystem des Hallenbetreibers vertraut wird, besteht das Risiko, dass Hallenbuchungen aufgrund von Übermittlungsfehlern nicht erfolgen. Das würde die Qualität der App deutlich beeinträchtigen. Matchball trackt die Platzreservationen selbst, um gegen den Hallenbetreiber vorgehen zu können, sollte eine Buchung plötzlich verschwinden.
+
+
+\clearpage
+\begin{landscape}
+\begingroup
+\let\clearpage\relax
+\let\cleardoublepage\relax
+\chapter{Verfolgbarkeit und Baselines}
+\endgroup
+\section*{8.1 Verfolgbarkeit}
+\addcontentsline{toc}{section}{8.1 Verfolgbarkeit}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\par\noindent\begin{tabularx}{\linewidth}{@{}l P{4.6cm} Y@{}}
+\toprule
+Anforderung & Use Case & Akzeptanzkriterium \\
+\midrule
+\textbf{[A-009]} & Matching nach ELO-Skala & Gegeben eine Partie zwischen zwei Spielern wurde gefunden, wenn beide Spieler mehr als 200 ELO Abstand haben, dann wirft das System einen Fehler und die Partiesuche wird fortgesetzt. \\
+\textbf{[A-005]} & Partie abbrechen & Gegeben ein Spieler sagt eine Partie ab wenn er bereits einem Gegenspieler zugewiesen war, dann sendet das System automatisch eine Information an den Gegenspieler. \\
+\textbf{[A-005]} & Partie abbrechen & Gegeben ein Spieler sagt eine Partie ab wenn bereits eine Hallenreservation erfolgt war, dann sendet das System automatisch ein Storno für die Courtreservation ans System des Hallenbetreibers. \\
+\textbf{[A-006]} & Daten zur gespielten Partie anzeigen & Gegeben ein Spieler hat zuvor schon mindestens eine Partie gespielt, wenn er auf die Partiedetails klickt, dann kann er das Ergebnis, das Datum, den Namen seines Gegners und den Fortschritt seiner ELO-Bewertung sehen. Sobald beide Spieler das Ergebnis melden, aktualisiert das System die ELO-Bewertung beider Spieler. \\
+\textbf{[A-001]} & Anmeldung & Gegeben ein Spieler gibt Mailadresse und Passwort ein, wenn er sich anmeldet, dann prüft das System die Zugangsdaten. \\
+\textbf{[A-005]} & Partie abbrechen & Gegeben eine bestätigte Partie, wenn ein Spieler nicht teilnehmen kann, dann überträgt das System die Partie einem gleichwertigen Spieler. \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{landscape}
+
+\begin{landscape}
+\section*{8.2 Testideen}
+\addcontentsline{toc}{section}{8.2 Testideen}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\par\noindent\begin{tabularx}{\linewidth}{@{}Y Y l@{}}
+\toprule
+Akzeptanzkriterium & Testidee & Teststufe \\
+\midrule
+Partiesuche, ELO-Differenz höchstens 200 & Zwei Spieler mit Differenz 201 wählen denselben Timeslot. Das System wirft einen Fehler und die Partiesuche wird fortgesetzt. & Systemtest \\
+Partieabbruch & Ein Spieler sagt eine vereinbarte Partie 24h vor Partieantritt ab. Der Gegenspieler wird automatisch darüber informiert. & Systemtest \\
+Partieabbruch & Ein Spieler sagt eine vereinbarte Partie 24h vor Partieantritt ab. Die gebuchte Hallenreservation wird automatisch storniert. & Integrationstest \\
+Übertragung an gleichwertigen Spieler & Ein Spieler kann nicht an einer bestätigten Partie teilnehmen. Das System überträgt die Partie einem gleichwertigen Spieler. & Systemtest \\
+Daten zur gespielten Partie anzeigen & Zwei Spieler schliessen eine Partie ab und melden das Spielergebnis in der App. Die ELO-Bewertung beider Spieler wird aktualisiert. Auf dem Konto kann die Partie sowie das Ergebnis nachgeschlagen werden. & Systemtest \\
+Keine Partie gefunden & Eine Partie wird gesucht. Wenn 1h59min vor Partieantritt kein passender Gegner gefunden wurden, wird die Partie automatisch storniert. & Systemtest \\
+Sofortnachricht senden & Ein Spieler sendet einem anderen Spieler eine Direktnachricht. Dieselbe Direktnachricht wird auf dem Endgerät des anderen Spielers innerhalb von 2s angezeigt. & Systemtest \\
+Verletzungsgebühren werden verrechnet & Ein Spieler sagt eine vereinbarte Partie 1h vor Partieantritt ab. Der Spieler erhält eine Strafgebühr und muss für die Kosten der vollen Platzreservation aufkommen. & Akzeptanztest \\
+Anmeldung erfolgreich & Ein Spieler meldet sich mit Mailadresse und Passwort in der App an. Das System prüft die Zugangsdaten. Innerhalb 5 Sekunden wird sein Profil geladen und die App zeigt seinen Landingpage an. & Systemtest \\
+Buchung im System des Hallenbetreibers wird korrekt erfasst & Eine Partie wird zwischen zwei Spielern vereinbart und die Partie erscheint als bestätigt in Matchball. Dieselbe Buchung kann im System des Hallenbetreibers gefunden werden. & Integrationstest \\
+Statusverfolgung der Buchung im Fremdsystem & Eine Partie wird zwischen zwei Spielern vereinbart. Während der Bearbeitung der Buchung stimmt der angezeigte Status in Matchball mit dem Status im Fremdsystem überein. & Integrationstest \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{landscape}
+
+
+\chapter{Einführung und Betrieb}
+\section*{9.1 Einführung}
+\addcontentsline{toc}{section}{9.1 Einführung}
+
+Bevor Matchball auf den Markt eingeführt werden kann, müssen erst einige Massnahmen eingeleitet werden. Die Datenbank, welche aktuell mit Testdaten befüllt ist, muss zurückgesetzt werden und die Testuser werden gelöscht. Somit beginnt die App mit einem Spielerstand von 0 Spielern und enthält nur noch echte Spieler. Die API-Anbindung zum System des Hallenbetreibers wird von Test auf Produktion umgestellt, damit die Buchungen zu tatsächlichen Reservationen im System führen.
+
+Die Registrierung mit Mailadresse, Google Konto und Apple Konto wird für die Spieler aktiviert. Damit können nun alle User der App ein eigenes Konto anlegen. Für Supportfälle wird die Sofortnachricht-Funktionalität aus der App verwendet. Die User können ein Anliegen direkt dem Support melden, die Benachrichtigung für diese Supportfälle wird auf mein persönliches Mail-Postfach geleitet, damit ich zeitnah reagieren kann.
+
+Die Produktive Version der App wird in den Apple-Store gepusht, dass die App im App Store erscheint. Danach wird Marketing betrieben und die App wird in einem Post auf x.com und auf reddit.com gepusht. Die App muss in den ersten Wochen einen starken Anstieg an Spieler haben, dass Matches überhaupt zustande kommen können. Nur wenn genügend Spieler in der App aktiv sind, wird diese auch nützlich. Zusätzlich wird eine lokale Zeitung kontaktiert, um eine Berichterstattung über diese App zu machen. Da das Zielpublikum sehr in der Region von Bern lokalisiert ist, ist lokale Werbung am zielführendsten, um echte Spieler für die App zu gewinnen.
+
+Periodische Meetings werden mit dem Hallenbetreiber vereinbart. Ziel ist es, die Entwicklung der Reservationen zu beobachten und allfällige Unstimmigkeiten in den erhaltenen Datensätze frühzeitig zu erkennen und zu beheben.
+
+Freunde, Squash-Bekanntschaften und Verwandte werden zur Nutzung der App animiert. Es ist wichtig, dass schnell eine möglichst grosse Menge an aktiven Spielern in der App tätig sind, dies wird künstlich durch diese Kontakte in die Höhe getrieben. Zusätzlich gibt dies die Möglichkeit von informellem Feedback durch die Verwandten und Freunde. Was klappt gut, wo gibt es noch Verbesserungspotenzial.
+
+Für den Betrieb prüfe ich am Tag nach dem Start die Hallenbuchungen gegen die eigene Platzreservation.
+
+Für den Support gehen Störungen an mein persönliches Mail-Postfach. Ich antworte innert 2h nach Erfassen der Supportmeldung.
+
+Für die Fachabteilung gilt der Pilot, wenn Freunde eine Partie buchen und spielen. Ich breche ab, wenn eine bestätigte Partie ohne Court stattfindet.
+
+\section*{9.2 Betrieb}
+\addcontentsline{toc}{section}{9.2 Betrieb}
+
+Für den Betrieb kontrolliere ich die Anzahl vereinbarter Partien täglich, um sicherzustellen, dass die App ein gesundes Wachstum entwickelt. In den ersten Wochen halte ich periodische Meetings mit dem Hallenbetreiber ab, um sicherzustellen, dass es keine Logikfehler im Spielworkflow gibt. Rückmeldungen des Hallenbetreibers setze ich zeitnah um, da er ein Schlüssel-Stakeholder im ganzen Vorhaben ist.
+
+Für den Support gebe ich die erste Rückmeldung bei Supportanfragen innerhalb von zwei Stunden, damit der Kundendienst reaktiv wirkt und schnell Lösungen für die Probleme liefert, die zeitnah auftreten können.
+
+Für die Fachabteilung prüfe ich mögliche Ausweitungen der App auf andere Hallen in der Region Bern nach einer Pilotphase von 4 Wochen und implementiere sie. Neue Spieler erhalten nach ihrer ersten absolvierten Partie die Aufforderung, eine Rückmeldung im App Store zu liefern, damit die App wertvolle Bewertungen erhält.
+
+
+\chapter{Reife}
+\section*{10.1 Qualitäts-Audit}
+\addcontentsline{toc}{section}{10.1 Qualitäts-Audit}
+
+\subsection*{10.1.1 A-001 Anmeldung}
+\addcontentsline{toc}{subsection}{10.1.1 A-001 Anmeldung}
+
+A-001 ist geschlossen. Ich habe einen Use Case und ein Akzeptanzkriterium zur Prüfung der Zugangsdaten ergänzt und die Testidee darauf ausgerichtet.
+
+\subsection*{10.1.2 A-005 Partie abbrechen}
+\addcontentsline{toc}{subsection}{10.1.2 A-005 Partie abbrechen}
+
+A-005 ist geschlossen. Akzeptanzkriterium und Testidee prüfen die Übertragung an einen gleichwertigen Spieler, und der Use Case sagt das in einem Satz.
+
+\subsection*{10.1.3 A-006 Partiedetails}
+\addcontentsline{toc}{subsection}{10.1.3 A-006 Partiedetails}
+
+A-006 ist geschlossen. Akzeptanzkriterium und Testidee prüfen die Anzeige und dass die ELO nach der Meldung beider Spieler aktualisiert wird.
+
+\subsection*{10.1.4 A-009 ELO-Abstand}
+\addcontentsline{toc}{subsection}{10.1.4 A-009 ELO-Abstand}
+
+A-009 ist geschlossen. In Kapitel 5 steht ein kurzer Use Case Partiesuche zur Schwelle von 200 ELO-Punkten, passend zum Kriterium.
+
+\section*{10.2 Selbstbeurteilung}
+\addcontentsline{toc}{section}{10.2 Selbstbeurteilung}
+
+Das Vorhaben wie es in diesem Pflichtenheft geschildert ist, ist eine Vereinfachung der tatsächlichen Komplikationen, welche in einem solchen Vorhaben auftreten werden. Schwach ist das Dokument hinsichtlich Datenstruktur, exaktem Ablauf besonders in Randsituationen, geplant wurde vor allem der Schönwetterfall und eine vertiefte Analyse der möglichen Szenarien und Race-Conditions wäre zur erfolgreichen Umsetzung des Projekts essenziell.
+
+Die Tiefe mit welcher die App geplant ist erscheint mir beim Gegenlesen als ziemlich oberflächlich. Die Menge an Funktionalitäten sowie der Userflow durch die App ist nicht exakt definiert und bei der Umsetzung müsste dies genauer betrachtet werden. Auch die Annahme, dass die App nur mit einer einzigen Hallen in die Produktion übergehen kann, erscheint mir als ambitioniert. Der Scope der potenziellen User ist für eine Hallen die örtlich gebunden ist ziemlich klein und ohne aktive Marketingkampagne würde die App vermutlich nicht den gewünschten Userwachstum erzielen, welcher für die korrekte Funktionsweise der App erforderlich ist.
+
+Stärken des Pflichtenhefts liegen in den Zusammenhängen, die mithilfe von Akzeptanzkriterien, funktionale und nicht-funktionale Anforderungen identifiziert werden konnten. Zudem hat das Pflichtenheft eine starke Vision und ein das Produkt, welches präsentiert wird ist durchaus marktfähig und könnte zum Erfolg kommen, wenn die Umsetzung sinnvoll durchgeführt wird. Zusätzlich ist die Skalierbarkeit von Matchball durchaus mit zu berücksichtigen, wenn die Matchball-App in der Lage ist mehrere Hallen zu unterstützen könnte hiermit die gesamte Stadt Bern, andere Grossstädte oder sogar landesweit eine einheitliche Plattform für Casual-Squash Spieler geboten werden, welche es in dieser Form noch nicht gibt. Auch international ist die Squash-Community gross und eine Selbstregistrierung für Hallenanbieter gäbe die Möglichkeit diese App in einem internationalen Format zu betreiben. Weiterlernen will ich, die Randsituationen und Race-Conditions genauer zu fassen, weil bisher vor allem der Schönwetterfall geplant ist. A-001, A-005 und A-006 sind geschlossen, die Kette passt zur Anforderung.
+
+
+\chapter{Änderungsprotokoll}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\par\noindent\begin{tabularx}{\linewidth}{@{}l l Y@{}}
+\toprule
+\textbf{Datum} & \textbf{Commit} & \textbf{Änderung / Baseline} \\
+\midrule
+2026-11-30 & \texttt{cff1a46} & Auslegeordnung -- Relevante Dokumente für Obsidian Vault integriert \\
+2026-12-16 & \texttt{fa87f21} & Dateistruktur für Obsidian-Arbeit angelegt \\
+2026-12-16 & \texttt{1e29777} & Obsidian-spezifische Dateien aus Git ausgeschlossen (Noise reduziert) \\
+2026-12-18 & \texttt{bb8ade7} & \textbf{BASELINE v0.1.} Vision und Stakeholder ergänzt. \\
+2026-12-18 & \texttt{77c6158} & \textbf{BASELINE v0.2.} Glossar, funktionale und Qualitätsanforderungen ergänzt. \\
+2026-12-18 & \texttt{15fe2a2} & \textbf{BASELINE v0.3.} Use Cases, Akzeptanzkriterien und erste Verfolgbarkeit ergänzt. \\
+2026-12-18 & \texttt{031cc98} & \textbf{BASELINE v0.4.} UML und Architekturentscheid ergänzt. \\
+2026-12-19 & \texttt{efa97b9} & \textbf{BASELINE v0.5.} Audit, Testideen, Einführung und Selbstbeurteilung ergänzt. \\
+2026-12-19 & \texttt{4d0a08d} & Offene Stellen ergänzt \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+Das vollständige Repository für dieses Pflichtenheft kann unter \url{https://github.com/ncoffez/SWEM-Semesterarbeit.git} betrachtet werden.
+
+
+\clearpage
+\chapter*{Hilfsmittel-Tabelle}
+\addcontentsline{toc}{chapter}{Hilfsmittel-Tabelle}
+
+Lebendes Protokoll. Neue Einsätze unten anfügen, nicht überschreiben.
+
+\section*{Regel}
+\addcontentsline{toc}{section}{Regel}
+
+Grundlage ist die Modul-Policy in 04 KI-Policy, dazu die FFHS-Hinweise zum Umgang mit generativer KI.
+
+In der Semesterarbeit ist KI zulässig, solange die fachliche Eigenverantwortung klar bleibt. Transparenz und Kennzeichnung sind verbindlich. Ungekennzeichnetes Übernehmen, auch aus einer KI, ist unzulässig. Die Verantwortung für Inhalt und Korrektheit bleibt beim Verfasser.
+
+Empfehlungen zu einzelnen Anforderungen gehören zusätzlich in die Entscheidungsspur der Sektion Reife: Übernommen-weil, Teilweise-weil oder Verworfen-weil, je mit Anforderungskennung. Diese Tabelle ersetzt diese Spur nicht. Sie hält fest, welches Hilfsmittel wann wofür genutzt wurde und was davon nicht in den Fliesstext eingegangen ist.
+
+\begin{landscape}
+\enlargethispage{8pt}
+\section*{Protokoll}
+\addcontentsline{toc}{section}{Protokoll}
+
+\begingroup
+\singlespacing
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{0.78}
+\par\noindent\begin{tabularx}{\linewidth}{@{}P{2.3cm} P{2.4cm} Y Y Y P{3.0cm}@{}}
+\toprule
+Datum & Hilfsmittel & Gefragt & Ausgabe & Eigenleistung & Art des Einsatzes \\
+\midrule
+16. Dez. 2026 & Grok Build & Aufgabenliste. Von Baseline V0.1 bis V1.0, Zeitraum 16. bis 24. Dez. 2026 & Aufgabenliste für diesen Zeitraum & Planungshilfe. Kein Text des Pflichtenhefts. & Strukturierungshilfe \\
+16. Dez. 2026 & Grok Build & Frontmatter. Kapitel 1 bis 10: Auftrag als Wikilink, was dazukommt aus \guillemotleft{}Wie das Dokument wächst\guillemotright{}, Baselines aus derselben Tabelle & YAML-Frontmatter in den zehn Kapiteldateien. Kein Fliesstext. & Nicolas hat die Form korrigiert: keine zusätzlichen Schlüssel, Wikilinks unter moodle/Moodle/, volle Zellen der Tabelle, Baselines nach der Zeile. Der vorhandene Text in Kapitel 1 blieb unverändert. & Formatierung \\
+16. Dez. 2026 & Grok Build & Auftragsverständigung. Fragen dazu, wie der Auftrag zu lesen und einzuordnen ist: Struktur der Ablage, Wachstumstabelle gegen die Moodle-Aufträge, Baselines, was in eine Sektion gehört. & Einordnung in der Sitzung. Kein Abschnittstext. & Kein Fliesstext des Pflichtenhefts übernommen. Die fachlichen Formulierungen in den Sektionen bleiben zu schreiben. & Strukturierungshilfe \\
+18. Dez. 2026 & Grok Build & Leichter Feinschliff, erste Fassung Kapitel 1 (roter Faden, Redundanz, Stil), danach Kapitel 1 bis 4, dann 5 bis 8. Zielnote 5.5. Keine Neufassung. Spätere Feinschliffe schreiben diese Zeile fort, keine neue Zeile. & Kapitel 1: Sätze in 1.3 bis 1.7 geglättet, doppelte Sätze zu Provision und variablem Preis gekürzt, in einer Story \guillemotleft{}mich anmelden\guillemotright{}. Danach: Tippfehler in A-004, kleine Grammatik im Glossar und in A-010, Komma in einer User Story. Kapitel 5 bis 8: Kasus (zwei Spielern, den Fortschritt, beiden Spieler), Hallendetails als ein Satz. & Bedeutung, Gliederung, Tabellen, Zitate und Anforderungen bleiben von Nicolas. Keine neuen Anforderungen. & Korrekturvorschlag \\
+18. Dez. 2026 & Grok Build & Glossar auf den Auftrag geschärft: mindestens 10 domänenscharfe Begriffe, je ein Satz, Synonyme festgelegt. Keine Neufassung des Pflichtenhefts. & 13 Begriffe aus Matchball und Kapitel 1. API, Frontend, Backend, GUI und UX entfernt. Keine Quellen. & Bedeutung aus dem bestehenden Text. Andere Kapitel unangetastet. & Korrekturvorschlag \\
+19. Dez. 2026 & Grok Build & Entwürfe zu Audit, Ketten A-001, A-005, A-006 und A-009, Kapitel 9 und Kapitel 10. & Der Assistent hat die Entwürfe verfasst. Die Ketten sind geschlossen. Änderungsprotokoll um je einen Satz zu V0.1 bis V0.5 ergänzt. & Nicolas prüft und passt an. & Korrekturvorschlag \\
+19. Dez. 2026 & Grok Build & Markdown-Kapitel in latex/Pflichtenheft.tex übertragen und Pflichtenheft.pdf erzeugen. & latex/Pflichtenheft.tex und Pflichtenheft.pdf. & Nicolas prüft das PDF. & Formatierung \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{landscape}
+
+
+\end{document}

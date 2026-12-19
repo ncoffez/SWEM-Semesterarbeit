@@ -1,2 +1,8 @@
 (ignore)**.md
 .obsidian/
+latex/*.aux
+latex/*.log
+latex/*.out
+latex/*.toc
+latex/*.pdf
+latexmkrc
