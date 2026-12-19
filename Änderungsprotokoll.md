@@ -9,4 +9,5 @@
 | 2026-12-18 | `031cc98`  | **BASELINE v0.4.** UML und Architekturentscheid ergänzt.              |
 | 2026-12-19 | `efa97b9`  | **BASELINE v0.5.** Audit, Testideen, Einführung und Selbstbeurteilung ergänzt. |
 | 2026-12-19 | `4d0a08d`  | Offene Stellen ergänzt                                                |
+| 2026-12-19 | `7e1484f`  | **BASELINE v1.0.** Offene Ketten geschlossen, PDF-Gesamtfassung.      |
 Das vollständige Repository für dieses Pflichtenheft kann unter https://github.com/ncoffez/SWEM-Semesterarbeit.git betrachtet werden. 
