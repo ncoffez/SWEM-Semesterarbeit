@@ -1,5 +1,7 @@
 | **Datum**  | **Commit** | **Änderung / Baseline**                                               |
 | ---------- | ---------- | --------------------------------------------------------------------- |
+| 2026-12-19 | `dc356a4`  | Nachbesserungen basierend auf Bewertungsmatrix und Beurteilungen durch KI |
+| 2026-12-19 | `bc8f69a`  | Änderungsprotokoll beinhaltet nun Baseline V1.0                      |
 | 2026-11-30 | `cff1a46`  | Auslegeordnung – Relevante Dokumente für Obsidian Vault integriert    |
 | 2026-12-16 | `fa87f21`  | Dateistruktur für Obsidian-Arbeit angelegt                            |
 | 2026-12-16 | `1e29777`  | Obsidian-spezifische Dateien aus Git ausgeschlossen (Noise reduziert) |
